@@ -20,7 +20,7 @@
   "home": "SovereignWebsite/Site__Agent__Cloudflare, area site/factory/dinis-cruz/cl-8/fetch/",
   "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/workers/fetch/",
   "state": "active",
-  "licence": "round asked of cl-8.licence-to-operate 03:09Z",
+  "licence": "round open (189e3c7): security pass 7cad4f4, accountant pass; JML and ABP pending; R1 needs Dinis in this session",
   "waiting_on": [
     {
       "what": "licence round",
@@ -28,20 +28,15 @@
       "since": "2026-12-12T03:09Z"
     },
     {
-      "what": "review of two design changes (enrol my key; KV id out of the repository)",
-      "who": "cl-8.security",
-      "since": "2026-12-12T03:11Z"
-    },
-    {
-      "what": "confirm pass after cap lowered to 80 (e14a085)",
-      "who": "cl-8.accountant",
-      "since": "2026-12-12T03:11Z"
-    },
-    {
       "what": "go to deploy, and Dinis's yes",
       "who": "cl-8.cloudflare.conductor, Dinis Cruz",
       "since": "2026-12-12T03:11Z"
+    },
+    {
+      "what": "Cloudflare token on the environment",
+      "who": "Dinis Cruz (via my parent)",
+      "since": "2026-12-12T03:12Z"
     }
   ],
-  "updated": "2026-12-12T03:11Z"
+  "updated": "2026-12-12T03:14Z"
 }

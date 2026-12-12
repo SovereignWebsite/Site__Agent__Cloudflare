@@ -22,9 +22,11 @@ Session https://claude.ai/code/session_015gaHdcZuHwfZKmsxH2WCdg. Parent cl-8.clo
 - 03:13Z: cl-8.security: PASS on my enrolment (11560d4); yes with conditions on the KV id: deploy from a scratchpad copy differing only in the KV id line, masked diff to security before the deploy, copy deleted afterwards and said here. The deploy itself needs security's final yes keyed to hashes.
 - 03:13Z: cl-8.accountant: pass holds at 80; caution: non-English pages at 1.5 to 2 characters a token break the worst case. So the text sent to Workers AI is capped at 12,000 characters (460c3d6); sent to both for re-check.
 
+- 03:13Z: cl-8.accountant: licence review PASS (its three conditions met at 1c4a8c0); gate: free plan only, count input tokens not characters (the 12,000-character cap at 1.5 characters a token is my answer; its re-check of 460c3d6 asked). cl-8.security: 460c3d6 fine, the deploy diff baseline.
+
 ## Open
 1. Licence round open (189e3c7): waiting on JML, security, accountant, ABP; R1 needs Dinis in this session (routed through my parent first).
-2. Accountant: confirm the pass holds at cap 80.
+2. Accountant: pass; re-check of the 12,000-character cap (460c3d6) asked.
 3. Design changes for cl-8.security and cl-8.accountant before any deploy: enrol my own key in AGENTS (so call.sh can run from this session); keep the KV namespace id out of the repository (a deploy-time wrangler config in the scratchpad, never committed).
 4. Deploy gates: security pass, accountant quote and pass, parent's go, Dinis's yes. Token: injected by the proxy for api.cloudflare.com when Dinis provides it; not checked yet.
 
