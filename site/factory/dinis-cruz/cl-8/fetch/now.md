@@ -19,6 +19,9 @@ Session https://claude.ai/code/session_015gaHdcZuHwfZKmsxH2WCdg. Parent cl-8.clo
 
 - 03:14Z: my key enrolled in AGENTS, committed not deployed (Site__Platform__Cloudflare 11560d4), sent to cl-8.security with hashes; accountant re-check asked; parent told of the token check.
 
+- 03:13Z: cl-8.security: PASS on my enrolment (11560d4); yes with conditions on the KV id: deploy from a scratchpad copy differing only in the KV id line, masked diff to security before the deploy, copy deleted afterwards and said here. The deploy itself needs security's final yes keyed to hashes.
+- 03:13Z: cl-8.accountant: pass holds at 80; caution: non-English pages at 1.5 to 2 characters a token break the worst case. So the text sent to Workers AI is capped at 12,000 characters (460c3d6); sent to both for re-check.
+
 ## Open
 1. Licence round open (189e3c7): waiting on JML, security, accountant, ABP; R1 needs Dinis in this session (routed through my parent first).
 2. Accountant: confirm the pass holds at cap 80.

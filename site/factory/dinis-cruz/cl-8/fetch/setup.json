@@ -51,11 +51,12 @@
     "access_quote": "Cloudflare Workers Free and Workers AI free daily allowance only; beyond it calls fail with an error, nothing is billed; payer Dinis's Cloudflare account; no paid plan without a quote from cl-8.accountant and Dinis's yes",
     "gates_before_deploy": "accountant's gate first: re-read the model's neurons per token on Cloudflare's pricing page and lower the daily call ceiling if higher than in the accountant's figures; then security pass on the moved code, parent's go, Dinis's yes",
     "caps_in_code": {
-      "llm_input_chars": 24000,
+      "llm_input_chars": 12000,
       "llm_output_tokens": 600,
       "llm_calls_per_agent_day": 40,
       "llm_calls_total_day": 80,
-      "source": "Site__Platform__Cloudflare docs/workers/fetch/wrangler.toml (e14a085)"
+      "source": "Site__Platform__Cloudflare docs/workers/fetch/wrangler.toml (460c3d6)",
+      "worst_case": "12,000 page characters + 2,000 ask + system prompt, at 1.5 characters a token, stays under the free daily neuron allowance at 80 calls (figures by message to cl-8.accountant)"
     },
     "stop_rule": "on a cap or the free allowance the Worker returns an error; it never upgrades or bills",
     "usage_record": "a line in now.md at each wake once deployed: date, calls, neurons",
@@ -86,5 +87,5 @@
   },
   "credentials_used": "own session signing key only (private half never printed or committed)",
   "vaults_held": "none",
-  "updated": "2026-12-12T03:13Z"
+  "updated": "2026-12-12T03:14Z"
 }
