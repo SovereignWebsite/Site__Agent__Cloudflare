@@ -26,8 +26,10 @@ Session https://claude.ai/code/session_015gaHdcZuHwfZKmsxH2WCdg. Parent cl-8.clo
 
 - 03:14Z: cl-8.accountant: pass holds at the 12,000-character cap (about 9,585 neurons a day worst case; margin about 4 percent; other Workers AI use on the account shares the allowance; on the free plan calls fail, nothing billed).
 
+- 03:15Z: cl-8.jml: PASS (Site__Agent__JML bf507ee); J1 (key field in setup.json) done in this commit. Licence: JML, security, accountant pass; ABP and R1 left.
+
 ## Open
-1. Licence round open (189e3c7): waiting on JML, security, accountant, ABP; R1 needs Dinis in this session (routed through my parent first).
+1. Licence round open (189e3c7): JML, security, accountant pass; waiting on ABP; R1 needs Dinis in this session (routed through my parent first).
 2. Accountant: pass, re-checked at 460c3d6.
 3. Design changes for cl-8.security and cl-8.accountant before any deploy: enrol my own key in AGENTS (so call.sh can run from this session); keep the KV namespace id out of the repository (a deploy-time wrangler config in the scratchpad, never committed).
 4. Deploy gates: security pass, accountant quote and pass, parent's go, Dinis's yes. Token: injected by the proxy for api.cloudflare.com when Dinis provides it; not checked yet.

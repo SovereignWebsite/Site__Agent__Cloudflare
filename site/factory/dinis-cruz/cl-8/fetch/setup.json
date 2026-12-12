@@ -87,5 +87,13 @@
   },
   "credentials_used": "own session signing key only (private half never printed or committed)",
   "vaults_held": "none",
-  "updated": "2026-12-12T03:14Z"
+  "updated": "2026-12-12T03:15Z",
+  "key": {
+    "file": "site/keys/cl-8.cloudflare.fetch.json",
+    "commits": {
+      "Site__Agent__Cloudflare": "4bd5f44",
+      "Site__Platform__Cloudflare": "ad9f93f"
+    },
+    "signing_fingerprint": "sha256:f2380c42389c321a"
+  }
 }
