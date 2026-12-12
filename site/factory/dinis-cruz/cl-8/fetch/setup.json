@@ -5,14 +5,34 @@
   "parent": "cl-8.cloudflare.conductor gen 1 (session_015gaHdbMPwFYBn1RBAZigYF)",
   "repositories": {
     "agent": [
-      {"repo": "SovereignWebsite/Site__Agent__Cloudflare", "access": "push", "branch": "dev", "area": "site/factory/dinis-cruz/cl-8/fetch/", "why": "home: key, state, hand-overs"}
+      {
+        "repo": "SovereignWebsite/Site__Agent__Cloudflare",
+        "access": "push",
+        "branch": "dev",
+        "area": "site/factory/dinis-cruz/cl-8/fetch/",
+        "why": "home: key, state, hand-overs"
+      }
     ],
     "delivery": [
-      {"repo": "SovereignWebsite/Site__Platform__Cloudflare", "access": "push", "branch": "dev", "path": "docs/workers/fetch/", "why": "Worker code, tests, call script (never under site/, which is published and static only)"}
+      {
+        "repo": "SovereignWebsite/Site__Platform__Cloudflare",
+        "access": "push",
+        "branch": "dev",
+        "path": "docs/workers/fetch/",
+        "why": "Worker code, tests, call script (never under site/, which is published and static only)"
+      }
     ],
     "read_only": [
-      {"repo": "SovereignWebsite/Site__Agent__Maestro", "how": "git clone --depth 1", "why": "the rules (CLAUDE.md)"},
-      {"repo": "SovereignWebsite/SovereignWebsite__IaC", "how": "git clone --depth 1", "why": "team/keys.json for the local signer check"}
+      {
+        "repo": "SovereignWebsite/Site__Agent__Maestro",
+        "how": "git clone --depth 1",
+        "why": "the rules (CLAUDE.md)"
+      },
+      {
+        "repo": "SovereignWebsite/SovereignWebsite__IaC",
+        "how": "git clone --depth 1",
+        "why": "team/keys.json for the local signer check"
+      }
     ]
   },
   "lane": "Fetch and AI Workers for agents: cl8-fetch (named sources, Wikipedia first; Workers AI answers from the fetched text), signed agent requests, daily caps, untrusted flag on every reply with page text or model output. Deploy on the free plan only when every gate is met; prove it end to end with call.sh from this session. New sources go to cl-8.security first.",
@@ -30,15 +50,24 @@
     "owner": "Dinis Cruz",
     "access_quote": "Cloudflare Workers Free and Workers AI free daily allowance only; beyond it calls fail with an error, nothing is billed; payer Dinis's Cloudflare account; no paid plan without a quote from cl-8.accountant and Dinis's yes",
     "gates_before_deploy": "accountant's gate first: re-read the model's neurons per token on Cloudflare's pricing page and lower the daily call ceiling if higher than in the accountant's figures; then security pass on the moved code, parent's go, Dinis's yes",
-    "caps_in_code": {"llm_input_chars": 24000, "llm_output_tokens": 600, "llm_calls_per_agent_day": 40, "llm_calls_total_day": 100},
+    "caps_in_code": {
+      "llm_input_chars": 24000,
+      "llm_output_tokens": 600,
+      "llm_calls_per_agent_day": 40,
+      "llm_calls_total_day": 100
+    },
     "stop_rule": "on a cap or the free allowance the Worker returns an error; it never upgrades or bills",
     "usage_record": "a line in now.md at each wake once deployed: date, calls, neurons",
     "claude_cost": "cost line in now.md from get_session",
     "wake": "none scheduled",
     "polling": "none"
   },
-  "recycle": {"mark_tokens": 600000, "rule": "♻️ and hand-over in restart.md at 600k; if compacted first, tools/after-compact.sh and restart.md reload state", "dinis_working_here": "do not recycle while Dinis is actively working in this session"},
-  "title": "🟣 ▶️ 📥 cl-8.cloudflare.fetch@dinis (gen 1)",
+  "recycle": {
+    "mark_tokens": 600000,
+    "rule": "♻️ and hand-over in restart.md at 600k; if compacted first, tools/after-compact.sh and restart.md reload state",
+    "dinis_working_here": "do not recycle while Dinis is actively working in this session"
+  },
+  "title": "🟢 ⏳ 📥 cl-8.cloudflare.fetch@dinis (gen 1)",
   "secrets_incidents": [],
   "cell_map": "the Cloudflare cell: cl-8.cloudflare.conductor (parent) with fetch (this agent), geo and broker, each in its own area under site/factory/dinis-cruz/cl-8/<role>/",
   "environment": {
@@ -51,5 +80,5 @@
   },
   "credentials_used": "own session signing key only (private half never printed or committed)",
   "vaults_held": "none",
-  "updated": "2026-12-12T03:09Z"
+  "updated": "2026-12-12T03:11Z"
 }

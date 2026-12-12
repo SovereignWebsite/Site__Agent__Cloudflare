@@ -4,20 +4,44 @@
   "account": "cl-8",
   "session": "session_015gaHdcZuHwfZKmsxH2WCdg",
   "session_url": "https://claude.ai/code/session_015gaHdcZuHwfZKmsxH2WCdg",
-  "title": "🟣 ▶️ 📥 cl-8.cloudflare.fetch@dinis (gen 1)",
+  "title": "🟢 ⏳ 📥 cl-8.cloudflare.fetch@dinis (gen 1)",
   "role": "Fetch and AI Workers for agents: owns cl8-fetch (Wikipedia first, Workers AI), its code in Site__Platform__Cloudflare docs/workers/fetch/, its deploy once every gate is met, and its end-to-end proof",
   "reports_to": "Dinis Cruz",
   "parent": "cl-8.cloudflare.conductor gen 1 (session_015gaHdbMPwFYBn1RBAZigYF)",
   "started": "2026-12-12T03:07Z, start prompt Site__Agent__Cloudflare a777617 (site/factory/dinis-cruz/cl-8/starts/2026-12-12__fetch-gen1.md)",
   "key": {
     "file": "site/keys/cl-8.cloudflare.fetch.json",
-    "commits": {"Site__Agent__Cloudflare": "4bd5f44", "Site__Platform__Cloudflare": "ad9f93f"},
+    "commits": {
+      "Site__Agent__Cloudflare": "4bd5f44",
+      "Site__Platform__Cloudflare": "ad9f93f"
+    },
     "signing_fingerprint": "sha256:f2380c42389c321a"
   },
   "home": "SovereignWebsite/Site__Agent__Cloudflare, area site/factory/dinis-cruz/cl-8/fetch/",
   "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/workers/fetch/",
-  "state": "onboarding",
-  "licence": "round to ask of cl-8.licence-to-operate",
-  "waiting_on": [],
-  "updated": "2026-12-12T03:09Z"
+  "state": "active",
+  "licence": "round asked of cl-8.licence-to-operate 03:09Z",
+  "waiting_on": [
+    {
+      "what": "licence round",
+      "who": "cl-8.licence-to-operate",
+      "since": "2026-12-12T03:09Z"
+    },
+    {
+      "what": "review of two design changes (enrol my key; KV id out of the repository)",
+      "who": "cl-8.security",
+      "since": "2026-12-12T03:11Z"
+    },
+    {
+      "what": "confirm pass after cap lowered to 80 (e14a085)",
+      "who": "cl-8.accountant",
+      "since": "2026-12-12T03:11Z"
+    },
+    {
+      "what": "go to deploy, and Dinis's yes",
+      "who": "cl-8.cloudflare.conductor, Dinis Cruz",
+      "since": "2026-12-12T03:11Z"
+    }
+  ],
+  "updated": "2026-12-12T03:11Z"
 }

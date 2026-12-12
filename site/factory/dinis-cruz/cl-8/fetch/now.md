@@ -8,9 +8,12 @@ Session https://claude.ai/code/session_015gaHdcZuHwfZKmsxH2WCdg. Parent cl-8.clo
 - 03:09Z: cl8-fetch moved unchanged (byte for byte from 9275882, the commit cl-8.security passed) to Site__Platform__Cloudflare docs/workers/fetch/ (c9c2991); 16 tests pass; check.sh passes. The old copy under my parent's area is my parent's to remove.
 - 03:10Z: area written (agent.json, setup.json, role.md, now.md, restart.md) and listed in site/factory/index.json.
 
+- 03:10Z: accountant's gate: pricing page re-read; worst call about 112 neurons at 3 chars a token, so 100 calls would pass the free daily allowance; daily total cap lowered to 80 (Site__Platform__Cloudflare e14a085). Figures to cl-8.accountant by message only.
+- 03:11Z: licence round asked (cl-8.licence-to-operate); two design changes sent to cl-8.security (enrol my key in AGENTS; KV id never committed, deploy from a scratchpad copy of wrangler.toml); parent told. Title 🟢 ⏳.
+
 ## Open
-1. Licence round: ask cl-8.licence-to-operate.
-2. Accountant's gate first: re-read the model's neurons per token on Cloudflare's pricing page; lower LLM_CALLS_TOTAL_DAY if higher than the accountant's figures.
+1. Licence round: asked, waiting.
+2. Accountant: confirm the pass holds at cap 80.
 3. Design changes for cl-8.security and cl-8.accountant before any deploy: enrol my own key in AGENTS (so call.sh can run from this session); keep the KV namespace id out of the repository (a deploy-time wrangler config in the scratchpad, never committed).
 4. Deploy gates: security pass, accountant quote and pass, parent's go, Dinis's yes. Token: injected by the proxy for api.cloudflare.com when Dinis provides it; not checked yet.
 
