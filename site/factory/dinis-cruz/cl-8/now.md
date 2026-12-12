@@ -39,6 +39,7 @@ Session https://claude.ai/code/session_015gaHdbMPwFYBn1RBAZigYF. Parent cl-8.mae
 - Renamed cl-8.cloudflare.conductor (key file unchanged). Start prompts for fetch, geo, broker in starts/; geo brief verbatim. Agents go on the dedicated environment so the Cloudflare token reaches them and not Default. promptugal.news: Route 53 and GitHub Pages, not behind Cloudflare.
 - 03:07Z: started on env 'Cloudflare agent (cl-8.cloudflare)' from a777617: cl-8.cloudflare.fetch gen 1 https://claude.ai/code/session_015gaHdcZuHwfZKmsxH2WCdg, cl-8.cloudflare.geo gen 1 https://claude.ai/code/session_015gaHdaM2aXxeED3U3wJvJs, cl-8.cloudflare.broker gen 1 https://claude.ai/code/session_015gaHddQ8wnMjuwww4uznk1. Lineage depth 8 of 8: they cannot start sessions. Next: check their keys and areas; Cloudflare token for that environment from Dinis.
 - 03:11Z: broker gen 1 set up: keys a93b800 and abb878e verified (alone, signed by its key, names its session); area aad0117. Told to drop the Co-Authored-By model line from later commits.
+- 03:11Z: fetch gen 1 set up: keys 4bd5f44 and ad9f93f verified (alone, signed by its key); cl8-fetch moved to Site__Platform__Cloudflare docs/workers/fetch/ (c9c2991), total daily cap 80 (e14a085, accountant's gate). Old copy workers/fetch/ removed from this area.
 
 ## Cost line
 - 15:00Z 11 Dec (get_session, this session, read 15:00:35Z by date -u): context_usage.used_tokens 178,269; cost_usd 2.946; paid tools none; pushes today 5; no wakes scheduled; secrets incidents none.
