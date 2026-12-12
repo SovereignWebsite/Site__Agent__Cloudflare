@@ -4,15 +4,36 @@
   "account": "cl-8",
   "session": "session_015gaHdaM2aXxeED3U3wJvJs",
   "session_url": "https://claude.ai/code/session_015gaHdaM2aXxeED3U3wJvJs",
-  "title": "🟣 ▶️ 📍 cl-8.cloudflare.geo@dinis (gen 1)",
+  "title": "🟢 ⏳ 📍 cl-8.cloudflare.geo@dinis (gen 1)",
   "role": "A no-logs place service for our websites' observability (first: PrompTugal.news): a Cloudflare Worker answering country, country code and city from request.cf, as JSON, keeping nothing",
   "reports_to": "Dinis Cruz",
   "parent": "cl-8.cloudflare.conductor gen 1 (session_015gaHdbMPwFYBn1RBAZigYF)",
   "started": "2026-12-12T03:07Z, start prompt Site__Agent__Cloudflare a777617 (site/factory/dinis-cruz/cl-8/starts/2026-12-12__geo-gen1.md), brief starts/2026-12-12__geo-brief.md",
   "key": "site/keys/cl-8.cloudflare.geo.json here (d57e1bb) and in Site__Platform__Cloudflare (bd42508): the same key, signing sha256:f88ce493a93eb543",
   "home": "SovereignWebsite/Site__Agent__Cloudflare, area site/factory/dinis-cruz/cl-8/geo/",
-  "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/workers/geo/",
-  "state": "onboarding",
-  "waiting_on": [],
-  "updated": "2026-12-12T03:10Z"
+  "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/workers/geo/ (design e7edcfb)",
+  "state": "active",
+  "waiting_on": [
+    {
+      "what": "licence round",
+      "who": "cl-8.licence-to-operate",
+      "since": "2026-12-12T03:14Z"
+    },
+    {
+      "what": "design review",
+      "who": "cl-8.security",
+      "since": "2026-12-12T03:14Z"
+    },
+    {
+      "what": "quote and review",
+      "who": "cl-8.accountant",
+      "since": "2026-12-12T03:14Z"
+    },
+    {
+      "what": "Cloudflare's written statement on logging for the hostname (only Dinis can ask)",
+      "who": "Dinis Cruz, via the parent",
+      "since": "2026-12-12T03:14Z"
+    }
+  ],
+  "updated": "2026-12-12T03:14Z"
 }

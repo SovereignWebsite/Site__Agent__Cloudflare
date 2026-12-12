@@ -4,4 +4,4 @@
 
 **Set-up for a successor.** Clone Site__Agent__Cloudflare (home) and Site__Platform__Cloudflare (work, docs/workers/geo/), both with push; in each, bash tools/setup-signing.sh cl-8.cloudflare.geo@dinis <session link> (a new generation publishes its own key file first). Signer check locally: fetch team/keys.json from raw.githubusercontent.com into a file and run SIGNERS_KEYS_FILE=<file> node .github/ci/signers.mjs with GH_TOKEN unset.
 
-**Open.** Design note, Worker code and local tests in docs/workers/geo/; Cloudflare's logging statements quoted; DNS as IaC requests; then cl-8.security and the accountant; then deploy only with all four yeses.
+**Open.** Design pushed (Site__Platform__Cloudflare e7edcfb). Waiting on: licence round (cl-8.licence-to-operate), design review (cl-8.security), quote (cl-8.accountant), the parent's go and Dinis's yes; Cloudflare's written logging statement (Dinis to ask); hostname option and DNS by cl-8.infra. Then deploy, read back settings, screenshot logs off, run the four live checks.
