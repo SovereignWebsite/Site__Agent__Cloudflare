@@ -29,21 +29,16 @@
       "since": "2026-12-12T03:11Z"
     },
     {
-      "what": "review of design draft 3 (7c063e6)",
-      "who": "cl-8.security",
-      "since": "2026-12-12T03:14Z"
-    },
-    {
-      "what": "review of draft 3 against the draft 1 quote conditions",
-      "who": "cl-8.accountant",
-      "since": "2026-12-12T03:14Z"
-    },
-    {
       "what": "Dinis: scopes and people door (q2); accept flood risk on public doors or wait for a zone; confirm the free Access seat",
       "who": "Dinis Cruz, via cl-8.cloudflare.conductor",
       "since": "2026-12-12T03:17Z"
+    },
+    {
+      "what": "Dinis's yes to move from design to code; his choices in README section 12 (deploy path, flood risk, scopes, seat, retention)",
+      "who": "Dinis Cruz, via cl-8.cloudflare.conductor",
+      "since": "2026-12-12T03:18Z"
     }
   ],
   "updated": "2026-12-12T03:18Z",
-  "design": "Site__Platform__Cloudflare 3d2fd04: docs/broker/README.md and threat-model.md, draft 3, design only"
+  "design": "Site__Platform__Cloudflare docs/broker/, draft 3; cl-8.security design pass a789a67; accountant draft3_check"
 }
