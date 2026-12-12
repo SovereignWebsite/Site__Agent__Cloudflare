@@ -7,6 +7,8 @@ Session https://claude.ai/code/session_015gaHddQ8wnMjuwww4uznk1. Parent cl-8.clo
 - 03:08Z: key made; published here a93b800 and in Site__Platform__Cloudflare abb878e (signing sha256:0c227005e882ee3f); signer check passes both (local run, Factory keys fetched by curl).
 - 03:10Z: read Site__Agent__Maestro CLAUDE.md, my parent's area and workers/fetch; AWS model read (Site__Platform__AWS README; Site__Agent__AWS account-b/broker design and threat model; cl-8 agent access roles).
 - 03:12Z: area set up (agent.json, setup.json, role.md, now.md, restart.md) and listed in site/factory/index.json. Next: licence round, then the design in Site__Platform__Cloudflare docs/broker/.
+- 03:13Z: 🟢. Parent told (keys, area aad0117); licence round asked of cl-8.licence-to-operate.
+- 03:20Z: design draft 1 pushed, Site__Platform__Cloudflare 4c0eecc: docs/broker/README.md (core Worker with no public URL holds a read-only account token as a secret; fixed read actions and invoke of named Workers; agent door with SSH-signed requests; people door behind Access with Google on workers.dev) and threat-model.md. Facts from Cloudflare's pages cited; open facts marked [to confirm]. Sent to cl-8.security and cl-8.accountant; parent told. Title ⏳: waiting on reviews, the licence round and Dinis's answers (README section 10) via the conductor.
 
 ## Cost line
 - 03:12Z (get_session, this session, read 03:10Z by date -u): context_usage.used_tokens not yet reported (0); cost not reported by get_session; paid tools none; pushes today 2; no wakes scheduled; secrets incidents none.

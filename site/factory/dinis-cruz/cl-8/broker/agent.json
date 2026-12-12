@@ -5,7 +5,7 @@
   "role_name": "broker",
   "session": "session_015gaHddQ8wnMjuwww4uznk1",
   "session_url": "https://claude.ai/code/session_015gaHddQ8wnMjuwww4uznk1",
-  "title": "🟢 ▶️ 🔑 cl-8.cloudflare.broker@dinis (gen 1)",
+  "title": "🟢 ⏳ 🔑 cl-8.cloudflare.broker@dinis (gen 1)",
   "role": "Designs the Cloudflare access broker (a Worker that holds the token and exposes named, scoped actions to signed agents and to people through Cloudflare Access with Google); design only until cl-8.security, cl-8.accountant and Dinis pass it",
   "reports_to": "Dinis Cruz",
   "parent": "cl-8.cloudflare.conductor@dinis gen 1 (session_015gaHdbMPwFYBn1RBAZigYF)",
@@ -27,7 +27,23 @@
       "what": "licence round",
       "who": "cl-8.licence-to-operate",
       "since": "2026-12-12T03:12Z"
+    },
+    {
+      "what": "review of design draft 1 (threat model)",
+      "who": "cl-8.security",
+      "since": "2026-12-12T03:20Z"
+    },
+    {
+      "what": "quote and review of design draft 1 (section 7)",
+      "who": "cl-8.accountant",
+      "since": "2026-12-12T03:20Z"
+    },
+    {
+      "what": "Dinis's answers to README section 10, through the conductor and cl-8.decisions",
+      "who": "cl-8.cloudflare.conductor",
+      "since": "2026-12-12T03:20Z"
     }
   ],
-  "updated": "2026-12-12T03:12Z"
+  "updated": "2026-12-12T03:20Z",
+  "design": "Site__Platform__Cloudflare 4c0eecc: docs/broker/README.md and threat-model.md, draft 1, design only"
 }
