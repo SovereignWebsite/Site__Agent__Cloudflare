@@ -15,9 +15,19 @@
   "licence": "round open: JML, security, accountant pass; R1 confirmed by Dinis (issuer c8ab79a); only ABP via cl-8.maestro left; scope public sources only",
   "waiting_on": [
     {
-      "what": "Cloudflare deploy access (scoped token on a dedicated environment) and the ABP change for a workers/ folder",
-      "who": "Dinis Cruz, in this session",
-      "since": "2026-12-12T02:20Z"
+      "what": "Cloudflare token on env 'Cloudflare agent (cl-8.cloudflare)'",
+      "who": "Dinis Cruz",
+      "since": "2026-12-12T03:08Z"
+    },
+    {
+      "what": "fetch lane confirmed in fetch's session (licence R1)",
+      "who": "Dinis Cruz",
+      "since": "2026-12-12T03:13Z"
+    },
+    {
+      "what": "geo: which of our domains goes on Cloudflare for the hostname, and asking Cloudflare in writing what it logs",
+      "who": "Dinis Cruz",
+      "since": "2026-12-12T03:14Z"
     },
     {
       "what": "ABP licence review",
@@ -25,7 +35,7 @@
       "since": "2026-12-11T14:59Z"
     }
   ],
-  "updated": "2026-12-12T03:11Z",
+  "updated": "2026-12-12T03:14Z",
   "agents": {
     "cl-8.cloudflare.fetch": {
       "gen": 1,
@@ -37,7 +47,7 @@
       "gen": 1,
       "session": "session_015gaHdaM2aXxeED3U3wJvJs",
       "start": "starts/2026-12-12__geo-gen1.md",
-      "state": "onboarding"
+      "state": "set up (keys d57e1bb, bd42508 verified by conductor); design e7edcfb in Site__Platform__Cloudflare docs/workers/geo/; reviews and licence asked"
     },
     "cl-8.cloudflare.broker": {
       "gen": 1,

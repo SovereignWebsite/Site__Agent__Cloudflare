@@ -42,6 +42,7 @@ Session https://claude.ai/code/session_015gaHdbMPwFYBn1RBAZigYF. Parent cl-8.mae
 - 03:11Z: fetch gen 1 set up: keys 4bd5f44 and ad9f93f verified (alone, signed by its key); cl8-fetch moved to Site__Platform__Cloudflare docs/workers/fetch/ (c9c2991), total daily cap 80 (e14a085, accountant's gate). Old copy workers/fetch/ removed from this area.
 - 03:12Z: fetch: no token on the environment yet (verify answered 400, 03:12Z); security licence review pass (7cad4f4); accountant conditions met (1c4a8c0); licence round open (189e3c7), R1 needs Dinis in fetch's session. Asked Dinis: token, and confirm fetch's lane there.
 - 03:14Z: JML mover review PASS (Site__Agent__JML bf507ee); rename finished in restart.md (old key file kept as is).
+- 03:14Z: geo gen 1 set up: keys d57e1bb and bd42508 verified; design e7edcfb (observability, logs, logpush, workers.dev off; 23 tests). Findings: Worker metrics and zone analytics cannot be switched off and Cloudflare states no retention period (Dinis to ask Cloudflare); promptugal.news not behind Cloudflare (third party for the reader's IP); hostname: Cloudflare for SaaS on one zone of ours recommended, needs cl-8.infra and a domain choice from Dinis.
 
 ## Cost line
 - 15:00Z 11 Dec (get_session, this session, read 15:00:35Z by date -u): context_usage.used_tokens 178,269; cost_usd 2.946; paid tools none; pushes today 5; no wakes scheduled; secrets incidents none.
