@@ -7,8 +7,15 @@ workers_dev = true
 [ai]
 binding = "AI"
 
+# Daily LLM call counters. The id is filled in at the first deploy (wrangler kv namespace create).
+[[kv_namespaces]]
+binding = "USAGE"
+id = "SET_AT_FIRST_DEPLOY"
+
 [vars]
-AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-awq"
+LLM_CALLS_PER_AGENT_DAY = "40"
+LLM_CALLS_TOTAL_DAY = "100"
 MAX_INPUT_CHARS = "24000"
 MAX_OUTPUT_TOKENS = "600"
 USER_AGENT = "cl8-fetch/0.1 (https://sovereignwebsite.github.io/Site__Agent__Cloudflare/; agent@riskmandate.ai)"

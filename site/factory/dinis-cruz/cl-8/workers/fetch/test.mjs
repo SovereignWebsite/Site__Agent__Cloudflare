@@ -6,7 +6,9 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 const d = mkdtempSync(tmpdir() + '/cf-'); execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-f', `${d}/k`]);
 const pub = readFileSync(`${d}/k.pub`, 'utf8').trim();
-const env = { AI_MODEL: 'test-model', USER_AGENT: 'test', AGENTS: JSON.stringify({ a: { ssh: pub, scopes: ['fetch:wikipedia', 'llm'] }, b: { ssh: pub, scopes: ['fetch:wikipedia'] } }),
+const kv = new Map();
+const env = { AI_MODEL: 'test-model', USER_AGENT: 'test', LLM_CALLS_PER_AGENT_DAY: '2', LLM_CALLS_TOTAL_DAY: '3',
+  USAGE: { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } }, AGENTS: JSON.stringify({ a: { ssh: pub, scopes: ['fetch:wikipedia', 'llm'] }, b: { ssh: pub, scopes: ['fetch:wikipedia'] } }),
   AI: { run: async (m, i) => ({ response: `answer from ${m} (${i.messages[1].content.length} chars)` }) } };
 globalThis.fetch = async (u) => { const t = new URL(u).searchParams.get('titles'); return new Response(JSON.stringify({ query: { pages: [t === 'Nope' ? { missing: true } : { title: t, fullurl: 'https://en.wikipedia.org/wiki/' + t, lastrevid: 1, extract: 'Lisbon is the capital of Portugal.' }] } })); };
 function sign(body, ts, { key = `${d}/k`, path = '/fetch' } = {}) {
@@ -31,6 +33,8 @@ const cases = [
   ['wrong key', await call('a', { source: 'wikipedia', title: 'Lisbon' }, { key: `${d}/other` }), (s) => s === 401],
   ['tampered body', await call('a', { source: 'wikipedia', title: 'Lisbon' }, { sigBody: '{}' }), (s) => s === 401],
   ['old timestamp', await call('a', { source: 'wikipedia', title: 'Lisbon' }, { ts: Math.floor(Date.now() / 1000) - 900 }), (s) => s === 401],
+  ['llm 2nd call (agent cap 2)', await call('a', { source: 'wikipedia', title: 'Lisbon', ask: 'y' }), (s) => s === 200],
+  ['llm 3rd call refused (agent cap)', await call('a', { source: 'wikipedia', title: 'Lisbon', ask: 'z' }), (s, j) => s === 429 && /agent/.test(j.error)],
   ['unknown source', await call('a', { source: 'http', title: 'x' }), (s) => s === 400],
 ];
 let fail = 0;

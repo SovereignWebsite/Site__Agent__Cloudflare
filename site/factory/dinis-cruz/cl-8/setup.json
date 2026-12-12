@@ -58,12 +58,28 @@
     "owner": "Dinis Cruz",
     "model": "the session's default model as started by cl-8.maestro; changed only by Dinis or the parent (no model named in pushed files)",
     "quote_rule": "quote before any paid tool, plan or recurring sweep and wait for Dinis's yes",
-    "paid_tools": "none",
+    "paid_tools": "none today; Cloudflare Workers and Workers AI once deployed (free plan only)",
     "wake": "none scheduled; only on Dinis's yes, quoted first",
     "polling": "none",
     "cost_line": "now.md, from get_session (this session), with the UTC time read",
     "access_quote": "any Cloudflare access Dinis grants gets a quote first (plan, limits, charges, who pays) and his yes in this session before use",
-    "estimate": "accountant: about 1.5 to 3 USD a wake, 5 to 20 USD a day at three to six wakes (Site__Agent__Accountant licence/cl-8.cloudflare/accountant.json)"
+    "estimate": "accountant: about 1.5 to 3 USD a wake, 5 to 20 USD a day at three to six wakes (Site__Agent__Accountant licence/cl-8.cloudflare/accountant.json)",
+    "workers": {
+      "access_quote": "plan: Workers Free (no paid plan); billed beyond the free allowance: nothing on the free plan (calls fail with an error instead); payer: Dinis's Cloudflare account unless he says otherwise; Dinis's yes in this session before any deploy or paid plan",
+      "prices": "read on Cloudflare's own pricing pages 2026-12-12 and sent to Dinis and cl-8.accountant by message; not published here until Dinis answers 'spend-public'",
+      "allowances": "Workers Free daily request allowance and Workers AI free daily neurons: read on Cloudflare's pages 2026-12-12 (developers.cloudflare.com/workers/platform/limits/, /workers-ai/platform/pricing/); figures in the message, not here",
+      "caps_in_code": {
+        "llm_input_chars": 24000,
+        "llm_output_tokens": 600,
+        "llm_calls_per_agent_day": 40,
+        "llm_calls_total_day": 100,
+        "worst_case_day": "100 calls times neurons per call stays below the free daily neuron allowance with the chosen model (worked figures in the message)"
+      },
+      "stop_rule": "on reaching a cap or the free allowance the Worker returns an error; it never upgrades or bills; no paid plan without a quote and Dinis's yes",
+      "abuse": "calls only from allowlisted agents, SSH-signed, 5-minute window; LLM needs the 'llm' scope; daily caps per agent and in total",
+      "usage_record": "Workers AI usage from the Cloudflare dashboard or API (once access exists); a line in now.md at each wake: date, calls, neurons",
+      "claude_cost": "unchanged"
+    }
   },
   "recycle": {
     "mark_tokens": 600000,
@@ -74,7 +90,7 @@
   "cloudflare_access": "none; public sources only (Dinis, 2026-12-12). Proposed if he wants it: read-only account-scoped API token with expiry, on a dedicated personal environment for this agent, entered by him through the credential form; quoted first.",
   "write_scope": "only site/factory/dinis-cruz/cl-8/ in Site__Agent__Cloudflare (plus my key file); a workers/ folder needs Dinis's yes and an ABP change",
   "twins": "a twin on another account gets its own area, key and licence review",
-  "updated": "2026-12-12T02:20Z",
+  "updated": "2026-12-12T02:23Z",
   "key": {
     "file": "site/keys/cl-8.cloudflare.json",
     "commit": "4edbac2",

@@ -90,6 +90,21 @@ const SOURCES = {
   },
 };
 
+// Daily caps on LLM calls (counted in KV, per UTC day): per agent and in total. On reaching either, the Worker refuses;
+// it never upgrades or bills. Approximate under concurrency (KV is not atomic); the ceiling leaves headroom.
+async function underCaps(env, agent) {
+  if (!env.USAGE) return { ok: false, why: 'usage store missing: LLM off' };
+  const day = new Date().toISOString().slice(0, 10);
+  const kA = `llm:${day}:${agent}`, kT = `llm:${day}:total`;
+  const [a, t] = await Promise.all([env.USAGE.get(kA), env.USAGE.get(kT)]).then((v) => v.map((x) => Number(x || 0)));
+  const capA = Number(env.LLM_CALLS_PER_AGENT_DAY || 40), capT = Number(env.LLM_CALLS_TOTAL_DAY || 100);
+  if (a >= capA) return { ok: false, why: `daily LLM cap for this agent reached (${capA})` };
+  if (t >= capT) return { ok: false, why: `daily LLM ceiling reached (${capT})` };
+  const ttl = { expirationTtl: 3 * 86400 };
+  await Promise.all([env.USAGE.put(kA, String(a + 1), ttl), env.USAGE.put(kT, String(t + 1), ttl)]);
+  return { ok: true };
+}
+
 async function llm(env, instruction, text) {
   const max = Number(env.MAX_INPUT_CHARS || 24000);
   const out = await env.AI.run(env.AI_MODEL, {
@@ -118,6 +133,8 @@ export default {
     if (body.ask) {
       const llmAuth = await authorise(req, env, bodyBytes, 'llm');
       if (!llmAuth.ok) return json(403, { error: llmAuth.why });
+      const caps = await underCaps(env, auth.agent);
+      if (!caps.ok) return json(429, { error: caps.why });
     }
     try {
       const page = await source(body, env);
