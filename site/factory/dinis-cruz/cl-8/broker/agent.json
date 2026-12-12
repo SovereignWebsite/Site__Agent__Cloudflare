@@ -26,24 +26,24 @@
     {
       "what": "licence round",
       "who": "cl-8.licence-to-operate",
-      "since": "2026-12-12T03:12Z"
+      "since": "2026-12-12T03:11Z"
     },
     {
       "what": "review of design draft 1 (threat model)",
       "who": "cl-8.security",
-      "since": "2026-12-12T03:20Z"
+      "since": "2026-12-12T03:14Z"
     },
     {
       "what": "quote and review of design draft 1 (section 7)",
       "who": "cl-8.accountant",
-      "since": "2026-12-12T03:20Z"
+      "since": "2026-12-12T03:14Z"
     },
     {
       "what": "Dinis's answers to README section 10, through the conductor and cl-8.decisions",
       "who": "cl-8.cloudflare.conductor",
-      "since": "2026-12-12T03:20Z"
+      "since": "2026-12-12T03:14Z"
     }
   ],
-  "updated": "2026-12-12T03:20Z",
+  "updated": "2026-12-12T03:14Z",
   "design": "Site__Platform__Cloudflare 4c0eecc: docs/broker/README.md and threat-model.md, draft 1, design only"
 }
