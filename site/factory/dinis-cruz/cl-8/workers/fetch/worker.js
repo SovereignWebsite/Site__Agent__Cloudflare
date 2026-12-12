@@ -1,0 +1,130 @@
+// cl-8.cloudflare: page fetcher for agents (first source: Wikipedia), with Workers AI.
+// Not open: every request is signed by an agent's own published SSH key (ssh-keygen -Y sign, namespace below)
+// and checked against the allowlist in AGENTS (public keys and scopes only; nothing secret lives here).
+// Basis: Dinis Cruz, 12 Dec 2026, in cl-8.cloudflare's session: "use Workers AI ... fetching Wikipedia pages ...
+// these should not be open workers. And this will be called first by agents".
+export const NAMESPACE = 'cl8-cloudflare-worker';
+const MAX_SKEW_S = 300;
+const enc = new TextEncoder();
+
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const json = (status, body) => new Response(JSON.stringify(body, null, 1), { status, headers: { 'content-type': 'application/json; charset=utf-8' } });
+
+function reader(bytes) {
+  let o = 0;
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  return {
+    u32() { const v = dv.getUint32(o); o += 4; return v; },
+    raw(n) { if (o + n > bytes.length) throw new Error('short'); const v = bytes.subarray(o, o + n); o += n; return v; },
+    str() { return this.raw(this.u32()); },
+    done() { return o === bytes.length; },
+  };
+}
+const sshString = (b) => { const out = new Uint8Array(4 + b.length); new DataView(out.buffer).setUint32(0, b.length); out.set(b, 4); return out; };
+const concat = (...parts) => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; };
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+// The public key blob from an OpenSSH line "ssh-ed25519 AAAA...".
+export function edKeyFromSsh(line) {
+  const blob = b64(line.trim().split(/\s+/)[1]);
+  const r = reader(blob);
+  if (new TextDecoder().decode(r.str()) !== 'ssh-ed25519') throw new Error('not ed25519');
+  return { blob, raw: r.str() };
+}
+
+// Verifies an armored SSHSIG over `message` by `sshPub`, in NAMESPACE. Returns true or false.
+export async function verifySshSig(armored, message, sshPub) {
+  try {
+    const body = armored.replace(/-----(BEGIN|END) SSH SIGNATURE-----/g, '').replace(/\s+/g, '');
+    const r = reader(b64(body));
+    if (new TextDecoder().decode(r.raw(6)) !== 'SSHSIG' || r.u32() !== 1) return false;
+    const pub = r.str(), ns = r.str(), reserved = r.str(), hashAlg = r.str(), sig = r.str();
+    if (!r.done()) return false;
+    const want = edKeyFromSsh(sshPub);
+    if (!same(pub, want.blob) || new TextDecoder().decode(ns) !== NAMESPACE) return false;
+    const alg = new TextDecoder().decode(hashAlg);
+    if (alg !== 'sha512' && alg !== 'sha256') return false;
+    const sr = reader(sig);
+    if (new TextDecoder().decode(sr.str()) !== 'ssh-ed25519') return false;
+    const raw = sr.str();
+    const h = new Uint8Array(await crypto.subtle.digest(alg === 'sha512' ? 'SHA-512' : 'SHA-256', message));
+    const signed = concat(enc.encode('SSHSIG'), sshString(ns), sshString(reserved), sshString(hashAlg), sshString(h));
+    const key = await crypto.subtle.importKey('raw', want.raw, { name: 'Ed25519' }, false, ['verify']);
+    return await crypto.subtle.verify({ name: 'Ed25519' }, key, raw, signed);
+  } catch { return false; }
+}
+
+// What an agent signs: method, path, timestamp and the body's SHA-256, one per line.
+export async function canonical(method, path, ts, bodyBytes) {
+  return enc.encode(`${method}\n${path}\n${ts}\n${hex(await crypto.subtle.digest('SHA-256', bodyBytes))}`);
+}
+
+async function authorise(req, env, bodyBytes, scope) {
+  const agent = req.headers.get('x-agent'), ts = req.headers.get('x-timestamp'), sig = req.headers.get('x-signature');
+  if (!agent || !ts || !sig) return { ok: false, why: 'missing x-agent, x-timestamp or x-signature' };
+  if (!/^\d{10}$/.test(ts) || Math.abs(Date.now() / 1000 - Number(ts)) > MAX_SKEW_S) return { ok: false, why: 'timestamp outside 5 minutes' };
+  const agents = typeof env.AGENTS === 'string' ? JSON.parse(env.AGENTS) : env.AGENTS || {};
+  const entry = agents[agent];
+  if (!entry) return { ok: false, why: 'unknown agent' };
+  const path = new URL(req.url).pathname;
+  const okSig = await verifySshSig(atob(sig), await canonical(req.method, path, ts, bodyBytes), entry.ssh);
+  if (!okSig) return { ok: false, why: 'bad signature' };
+  if (!(entry.scopes || []).includes(scope)) return { ok: false, status: 403, why: `agent not allowed: ${scope}` };
+  return { ok: true, agent };
+}
+
+// Sources are named, never free URLs: the Worker is not an open proxy.
+const SOURCES = {
+  async wikipedia({ title, lang = 'en' }, env) {
+    if (!title || typeof title !== 'string' || title.length > 300) throw new Error('title required (max 300 characters)');
+    if (!/^[a-z]{2,3}(-[a-z]+)?$/.test(lang)) throw new Error('bad lang');
+    const u = new URL(`https://${lang}.wikipedia.org/w/api.php`);
+    Object.entries({ action: 'query', prop: 'extracts|info', explaintext: '1', redirects: '1', inprop: 'url', titles: title, format: 'json', formatversion: '2' })
+      .forEach(([k, v]) => u.searchParams.set(k, v));
+    const res = await fetch(u, { headers: { 'user-agent': env.USER_AGENT, accept: 'application/json' } });
+    if (!res.ok) throw new Error(`wikipedia answered ${res.status}`);
+    const page = (await res.json())?.query?.pages?.[0];
+    if (!page || page.missing) return { found: false, title };
+    return { found: true, title: page.title, url: page.fullurl, revision: page.lastrevid, text: page.extract || '' };
+  },
+};
+
+async function llm(env, instruction, text) {
+  const max = Number(env.MAX_INPUT_CHARS || 24000);
+  const out = await env.AI.run(env.AI_MODEL, {
+    messages: [
+      { role: 'system', content: 'You answer only from the source text given. If the text does not say, say so. Plain British English.' },
+      { role: 'user', content: `${instruction}\n\nSource text:\n${text.slice(0, max)}` },
+    ],
+    max_tokens: Number(env.MAX_OUTPUT_TOKENS || 600),
+  });
+  return { model: env.AI_MODEL, truncated_input: text.length > max, answer: out?.response ?? out };
+}
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (req.method === 'GET' && url.pathname === '/') return json(200, { name: 'cl-8.cloudflare fetch worker', sources: Object.keys(SOURCES), auth: `POST, signed: ssh-keygen -Y sign -n ${NAMESPACE}` });
+    if (req.method !== 'POST' || url.pathname !== '/fetch') return json(404, { error: 'POST /fetch only' });
+    const bodyBytes = new Uint8Array(await req.arrayBuffer());
+    if (bodyBytes.length > 8192) return json(413, { error: 'body too large' });
+    let body;
+    try { body = JSON.parse(new TextDecoder().decode(bodyBytes)); } catch { return json(400, { error: 'JSON body required' }); }
+    const source = SOURCES[body.source];
+    if (!source) return json(400, { error: `unknown source; known: ${Object.keys(SOURCES).join(', ')}` });
+    const auth = await authorise(req, env, bodyBytes, `fetch:${body.source}`);
+    if (!auth.ok) return json(auth.status || 401, { error: auth.why });
+    if (body.ask) {
+      const llmAuth = await authorise(req, env, bodyBytes, 'llm');
+      if (!llmAuth.ok) return json(403, { error: llmAuth.why });
+    }
+    try {
+      const page = await source(body, env);
+      const result = { agent: auth.agent, source: body.source, ...page };
+      if (body.ask && page.found) result.llm = await llm(env, String(body.ask).slice(0, 2000), page.text);
+      if (body.ask || body.text === false) delete result.text;
+      return json(200, result);
+    } catch (e) { return json(502, { error: String(e.message || e) }); }
+  },
+};
