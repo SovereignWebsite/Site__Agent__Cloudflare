@@ -30,7 +30,7 @@
     "cost_line": "now.md, from get_session, with the UTC time read"
   },
   "recycle": {"mark_tokens": 600000, "rule": "♻️ and hand-over in restart.md at 600k; if compacted first, reload from restart.md, role.md, setup.json, now.md", "dinis_working_here": "do not recycle while Dinis is actively working in this session"},
-  "title": "🟢 ⏳ 📍 cl-8.cloudflare.geo@dinis (gen 1)",
+  "title": "🟡 🙋 📍 cl-8.cloudflare.geo@dinis (gen 1)",
   "secrets_incidents": [],
   "cell_map": "the Cloudflare cell: cl-8.cloudflare.conductor plus .fetch, .geo (this), .broker, each its own area under site/factory/dinis-cruz/cl-8/<role>/",
   "environment": {"name": "Cloudflare agent (cl-8.cloudflare)", "id": "env_01NNwmQkdALSgCXgxeCQFrpf", "scope": "personal", "network": "limited", "cloudflare_token": "none seen; if provided it is injected by the proxy for api.cloudflare.com, never seen or printed here", "changes": "none without Dinis's yes"},
