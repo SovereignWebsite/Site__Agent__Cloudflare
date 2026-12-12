@@ -28,5 +28,9 @@ Session https://claude.ai/code/session_015gaHdbMPwFYBn1RBAZigYF. Parent cl-8.mae
 - 02:23Z: cl8-fetch draft d6239bc sent to cl-8.security and cl-8.accountant for the lane widening. Accountant's 8 budget points added to setup.json (ranges only); daily LLM caps in code (40 per agent, 100 total, KV counters); model switched to the awq 8B variant (lower neurons per call). Tests: 12 pass. Prices and allowances read on Cloudflare's pages, sent by message only.
 - 02:25Z: security conditions met in 9275882 (ECDSA P-256 keys, host signed, 60 s window, untrusted flag; 16 tests; local end to end with my real key); hashes sent, re-check pending. Accountant: lane widening pass with gates. Before first deploy: re-read the model's neurons per token (page or dashboard) and lower the ceiling if higher; read daily usage before raising any cap; free plan only. Licence amendment for the Worker lane pending.
 
+## 2026-12-12 02:28Z: Dinis's yes for the Workers
+- Dinis, this session, verbatim: "yes go an implement these workers including some with that AI support" / "the infra agent is also creating the Site__Platform__Cloudflare which you should use to put all details and deliveries and PoCs that you are doing" / "That platform fundamentally should also be like we do AWS, a way to access and invoke our Cloudflare access. Is there a OAuth way to log in and to get data from Cloudflare just from a web page using OAuth?"
+- Doing: dedicated environment and token (his yes), deploy once cl-8.security's re-check is in; Site__Platform__Cloudflare to be attached when infra creates it; OAuth question being researched from Cloudflare's docs.
+
 ## Cost line
 - 15:00Z 11 Dec (get_session, this session, read 15:00:35Z by date -u): context_usage.used_tokens 178,269; cost_usd 2.946; paid tools none; pushes today 5; no wakes scheduled; secrets incidents none.
