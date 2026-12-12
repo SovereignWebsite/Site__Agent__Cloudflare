@@ -1,4 +1,6 @@
-# cl-8.cloudflare: restart
+# cl-8.cloudflare.conductor: restart
+
+**Name.** cl-8.cloudflare@dinis became cl-8.cloudflare.conductor@dinis on 12 Dec 2026 ~03:05Z at Dinis's word (same session and key: site/keys/cl-8.cloudflare.json, whose agent field and commits' Agent: trailers keep the old name). Successor: cl-8.cloudflare.conductor gen 2, started by cl-8.maestro on env 'Cloudflare agent (cl-8.cloudflare)'. Agents: fetch, geo, broker (agent.json).
 
 **Top block (keep current).** Gen 1, session https://claude.ai/code/session_015gaHdbMPwFYBn1RBAZigYF, parent cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA). Key site/keys/cl-8.cloudflare.json (signing sha256:cbb57e1a1fd66cc0, 4edbac2). Recycle at 600k (not while Dinis is working here); if compacted, reload from this file, role.md, setup.json, now.md and inventory.json. Never use memory. Dinis instructs in this session only.
 
