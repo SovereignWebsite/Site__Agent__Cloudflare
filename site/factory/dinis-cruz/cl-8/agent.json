@@ -27,8 +27,23 @@
   ],
   "updated": "2026-12-12T03:07Z",
   "agents": {
-    "cl-8.cloudflare.fetch": "starts/2026-12-12__fetch-gen1.md",
-    "cl-8.cloudflare.geo": "starts/2026-12-12__geo-gen1.md",
-    "cl-8.cloudflare.broker": "starts/2026-12-12__broker-gen1.md"
+    "cl-8.cloudflare.fetch": {
+      "gen": 1,
+      "session": "session_015gaHdcZuHwfZKmsxH2WCdg",
+      "start": "starts/2026-12-12__fetch-gen1.md",
+      "state": "onboarding"
+    },
+    "cl-8.cloudflare.geo": {
+      "gen": 1,
+      "session": "session_015gaHdaM2aXxeED3U3wJvJs",
+      "start": "starts/2026-12-12__geo-gen1.md",
+      "state": "onboarding"
+    },
+    "cl-8.cloudflare.broker": {
+      "gen": 1,
+      "session": "session_015gaHddQ8wnMjuwww4uznk1",
+      "start": "starts/2026-12-12__broker-gen1.md",
+      "state": "onboarding"
+    }
   }
 }
