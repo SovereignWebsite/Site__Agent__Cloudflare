@@ -24,21 +24,22 @@
   "licence": "round open (issuer f6529e2): JML pass 2463910 (all items done), security design-only pass 6a96402, accountant design-phase pass; ABP via cl-8.maestro; R1 is Dinis confirming my lane in this session",
   "waiting_on": [
     {
-      "what": "licence round",
-      "who": "cl-8.licence-to-operate",
-      "since": "2026-12-12T03:11Z"
+      "what": "code review of 2798df2 (condition 8)",
+      "who": "cl-8.security",
+      "since": "2026-12-12T14:58Z"
     },
     {
-      "what": "Dinis: scopes and people door (q2); accept flood risk on public doors or wait for a zone; confirm the free Access seat",
-      "who": "Dinis Cruz, via cl-8.cloudflare.conductor",
-      "since": "2026-12-12T03:17Z"
-    },
-    {
-      "what": "Dinis's yes to move from design to code; his choices in README section 12 (deploy path, flood risk, scopes, seat, retention)",
+      "what": "scopes beyond the conductor and Dinis; free Access seat; seven days of log",
       "who": "Dinis Cruz, via cl-8.cloudflare.conductor",
       "since": "2026-12-12T03:18Z"
+    },
+    {
+      "what": "licence round (ABP, R1)",
+      "who": "cl-8.licence-to-operate",
+      "since": "2026-12-12T03:11Z"
     }
   ],
-  "updated": "2026-12-12T03:18Z",
-  "design": "Site__Platform__Cloudflare docs/broker/, draft 3; cl-8.security design pass a789a67; accountant draft3_check"
+  "updated": "2026-12-12T14:58Z",
+  "design": "Site__Platform__Cloudflare docs/broker/, draft 3; cl-8.security design pass a789a67; accountant draft3_check",
+  "code": "Site__Platform__Cloudflare 2798df2: docs/workers/broker/ (not deployed; the conductor deploys)"
 }
