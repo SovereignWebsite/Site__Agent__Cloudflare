@@ -1,0 +1,29 @@
+{
+  "name": "cl-8.cloudflare@dinis",
+  "generation": 1,
+  "account": "cl-8",
+  "session": "session_015gaHdbMPwFYBn1RBAZigYF",
+  "session_url": "https://claude.ai/code/session_015gaHdbMPwFYBn1RBAZigYF",
+  "title": "🟢 💤 📬 ☁️ cl-8.cloudflare@dinis (gen 1)",
+  "role": "Cloudflare for our estate: inventory of zones, DNS, registrar state, Pages and Workers, certificates and caching; findings and proposed changes as IaC requests for cl-8.infra and Dinis's approval. Read-only first.",
+  "reports_to": "Dinis Cruz",
+  "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
+  "started": "2026-12-11T14:51Z, start prompt Site__Agent__Maestro c8d342d (site/factory/dinis-cruz/cl-8/starts/2026-12-11__cloudflare-gen1.md)",
+  "key": "site/keys/cl-8.cloudflare.json here (ab7b5a3) and in Site__Agent__Maestro (4edbac2): the same key, signing sha256:cbb57e1a1fd66cc0",
+  "home": "SovereignWebsite/Site__Agent__Cloudflare, area site/factory/dinis-cruz/cl-8/ (moved from Site__Agent__Maestro at Dinis's word, 12 Dec 2026)",
+  "state": "active",
+  "licence": "round open: JML, security, accountant pass; R1 confirmed by Dinis (issuer c8ab79a); only ABP via cl-8.maestro left; scope public sources only",
+  "waiting_on": [
+    {
+      "what": "Cloudflare deploy access (scoped token on a dedicated environment) and the ABP change for a workers/ folder",
+      "who": "Dinis Cruz, in this session",
+      "since": "2026-12-12T02:20Z"
+    },
+    {
+      "what": "ABP licence review",
+      "who": "cl-8.maestro (cl-3.abp)",
+      "since": "2026-12-11T14:59Z"
+    }
+  ],
+  "updated": "2026-12-12T02:20Z"
+}
