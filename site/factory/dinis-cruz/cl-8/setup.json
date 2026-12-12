@@ -1,5 +1,5 @@
 {
-  "agent": "cl-8.cloudflare@dinis",
+  "agent": "cl-8.cloudflare.conductor@dinis",
   "generation": 1,
   "session": "session_015gaHdbMPwFYBn1RBAZigYF",
   "parent": "cl-8.maestro gen 15 (session_015gaHdbQM2tYFmsFhLeHuJA)",
@@ -97,15 +97,15 @@
   "cloudflare_access": "none; public sources only (Dinis, 2026-12-12). Proposed if he wants it: read-only account-scoped API token with expiry, on a dedicated personal environment for this agent, entered by him through the credential form; quoted first.",
   "write_scope": "only site/factory/dinis-cruz/cl-8/ in Site__Agent__Cloudflare (plus my key file); a workers/ folder needs Dinis's yes and an ABP change",
   "twins": "a twin on another account gets its own area, key and licence review",
-  "updated": "2026-12-12T02:53Z",
+  "updated": "2026-12-12T03:07Z",
   "key": {
     "file": "site/keys/cl-8.cloudflare.json",
     "commit": "4edbac2",
     "signing_fingerprint": "sha256:cbb57e1a1fd66cc0"
   },
-  "title": "🟢 💤 📬 ☁️ cl-8.cloudflare@dinis (gen 1)",
+  "title": "🟢 ▶️ 🧭 cl-8.cloudflare.conductor@dinis (gen 1)",
   "secrets_incidents": [],
-  "cell_map": "none: a cross-cutting agent like Site__Agent__GCP, brought into cells rather than part of one; no domain of ours is on Cloudflare yet",
+  "cell_map": "the Cloudflare cell: this conductor plus cl-8.cloudflare.fetch, .geo, .broker (each its own area under site/factory/dinis-cruz/cl-8/<role>/), on env 'Cloudflare agent (cl-8.cloudflare)'",
   "environment": {
     "id": "env_01SXbi2s3vpJYxREyCxBU5em",
     "name": "Default (personal)",

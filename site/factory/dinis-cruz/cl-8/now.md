@@ -34,5 +34,9 @@ Session https://claude.ai/code/session_015gaHdbMPwFYBn1RBAZigYF. Parent cl-8.mae
 - 02:53Z: container restarted; key and clones survived. cl-8.security PASS on 9275882 (Site__Agent__Security aebc9fd). Site__Platform__Cloudflare attached, key c1b99e1. Dedicated environment created (personal, limited network) but this session cannot move onto it (started by another session): the deploy needs a session on it; asked Dinis how.
 - 02:54Z: OAuth question answered from Cloudflare's docs: no documented self-service OAuth for third-party apps (API tokens only); wrangler login uses Cloudflare's own OAuth client with scopes; CORS on api.cloudflare.com not documented; Cloudflare Access supports Google sign-in (free-tier limits not on the pages read). Proposed: a Worker of ours as the broker (Access with Google for people, signed requests for agents).
 
+## 2026-12-12 03:07Z: conductor
+- Dinis, this session, verbatim: "yes I really like the model you are proposing that mirrors what we did with AWS, can you start the sub agents here in this account (focused on he different types of use case) so that we keep the context clean, this session (you) act like the conductor (which is what should happen when you are restarted (yes ask the maestro) but before you restart, can you also add this to the workers to create and service to expose (since just about all of our websites will need this for observability)" + the geo brief (starts/2026-12-12__geo-brief.md).
+- Renamed cl-8.cloudflare.conductor (key file unchanged). Start prompts for fetch, geo, broker in starts/; geo brief verbatim. Agents go on the dedicated environment so the Cloudflare token reaches them and not Default. promptugal.news: Route 53 and GitHub Pages, not behind Cloudflare.
+
 ## Cost line
 - 15:00Z 11 Dec (get_session, this session, read 15:00:35Z by date -u): context_usage.used_tokens 178,269; cost_usd 2.946; paid tools none; pushes today 5; no wakes scheduled; secrets incidents none.
