@@ -54,13 +54,16 @@
       "llm_input_chars": 24000,
       "llm_output_tokens": 600,
       "llm_calls_per_agent_day": 40,
-      "llm_calls_total_day": 100
+      "llm_calls_total_day": 80,
+      "source": "Site__Platform__Cloudflare docs/workers/fetch/wrangler.toml (e14a085)"
     },
     "stop_rule": "on a cap or the free allowance the Worker returns an error; it never upgrades or bills",
     "usage_record": "a line in now.md at each wake once deployed: date, calls, neurons",
     "claude_cost": "cost line in now.md from get_session",
     "wake": "none scheduled",
-    "polling": "none"
+    "polling": "none",
+    "model": "the session's model as started by my parent, read from get_session (session_context.model); changed only by Dinis or my parent; no identifier in pushed files",
+    "paid_tools": "none today; Cloudflare Workers and Workers AI on the free plan once deployed"
   },
   "recycle": {
     "mark_tokens": 600000,
@@ -76,9 +79,12 @@
     "scope": "personal",
     "network": "limited",
     "token": "a Cloudflare API token, when Dinis provides it, injected by the proxy for api.cloudflare.com; never seen or printed here",
-    "changes": "none without Dinis's yes"
+    "changes": "none without Dinis's yes",
+    "why": "not the cl-8 default (Default, personal, shared by every session): the dedicated environment keeps the Cloudflare token's injection to the Cloudflare cell's sessions only, and its limited network allows the Cloudflare API, docs and en.wikipedia.org",
+    "token_reach": "cl-8.security condition (7cad4f4): the token reaches the Cloudflare cell only, limited to Workers Scripts edit and Workers AI on one account, with an expiry",
+    "token_check": "03:12Z: GET /client/v4/user/tokens/verify answered 400, no Authorization header: no token on the environment yet"
   },
   "credentials_used": "own session signing key only (private half never printed or committed)",
   "vaults_held": "none",
-  "updated": "2026-12-12T03:11Z"
+  "updated": "2026-12-12T03:13Z"
 }
