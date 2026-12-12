@@ -13,7 +13,7 @@ const env = { AI_MODEL: 'test-model', USER_AGENT: 'test', LLM_CALLS_PER_AGENT_DA
 globalThis.fetch = async (u) => { const t = new URL(u).searchParams.get('titles'); return new Response(JSON.stringify({ query: { pages: [t === 'Nope' ? { missing: true } : { title: t, fullurl: 'https://en.wikipedia.org/wiki/' + t, lastrevid: 1, extract: 'Lisbon is the capital of Portugal.' }] } })); };
 function sign(body, ts, { key = `${d}/k`, path = '/fetch' } = {}) {
   rmSync(`${d}/m.sig`, { force: true });
-  writeFileSync(`${d}/m`, `POST\n${path}\n${ts}\n${createHash('sha256').update(body).digest('hex')}`);
+  writeFileSync(`${d}/m`, `POST\nw.test\n${path}\n${ts}\n${createHash('sha256').update(body).digest('hex')}`);
   execFileSync('ssh-keygen', ['-Y', 'sign', '-q', '-f', key, '-n', 'cl8-cloudflare-worker', `${d}/m`]);
   return Buffer.from(readFileSync(`${d}/m.sig`)).toString('base64');
 }
@@ -24,17 +24,23 @@ async function call(agent, bodyObj, { ts = Math.floor(Date.now() / 1000), sigBod
   return [r.status, await r.json()];
 }
 execFileSync('ssh-keygen', ['-q', '-t', 'ed25519', '-N', '', '-f', `${d}/other`]);
+execFileSync('ssh-keygen', ['-q', '-t', 'ecdsa', '-b', '256', '-N', '', '-f', `${d}/ec`]);
+const agentsObj = JSON.parse(env.AGENTS); agentsObj.c = { ssh: readFileSync(`${d}/ec.pub`, 'utf8').trim(), scopes: ['fetch:wikipedia'] }; env.AGENTS = JSON.stringify(agentsObj);
 const cases = [
-  ['signed fetch', await call('a', { source: 'wikipedia', title: 'Lisbon' }), (s, j) => s === 200 && j.text.includes('Lisbon')],
+  ['signed fetch', await call('a', { source: 'wikipedia', title: 'Lisbon' }), (s, j) => s === 200 && j.text.includes('Lisbon') && j.untrusted === true],
   ['signed fetch + llm', await call('a', { source: 'wikipedia', title: 'Lisbon', ask: 'Capital of?' }), (s, j) => s === 200 && j.llm.answer.startsWith('answer') && !j.text],
   ['missing page', await call('a', { source: 'wikipedia', title: 'Nope' }), (s, j) => s === 200 && j.found === false],
   ['no llm scope', await call('b', { source: 'wikipedia', title: 'Lisbon', ask: 'x' }), (s) => s === 403],
   ['unknown agent', await call('z', { source: 'wikipedia', title: 'Lisbon' }), (s) => s === 401],
   ['wrong key', await call('a', { source: 'wikipedia', title: 'Lisbon' }, { key: `${d}/other` }), (s) => s === 401],
   ['tampered body', await call('a', { source: 'wikipedia', title: 'Lisbon' }, { sigBody: '{}' }), (s) => s === 401],
-  ['old timestamp', await call('a', { source: 'wikipedia', title: 'Lisbon' }, { ts: Math.floor(Date.now() / 1000) - 900 }), (s) => s === 401],
+  ['old timestamp', await call('a', { source: 'wikipedia', title: 'Lisbon' }, { ts: Math.floor(Date.now() / 1000) - 120 }), (s) => s === 401],
   ['llm 2nd call (agent cap 2)', await call('a', { source: 'wikipedia', title: 'Lisbon', ask: 'y' }), (s) => s === 200],
   ['llm 3rd call refused (agent cap)', await call('a', { source: 'wikipedia', title: 'Lisbon', ask: 'z' }), (s, j) => s === 429 && /agent/.test(j.error)],
+  ['ecdsa P-256 agent', await call('c', { source: 'wikipedia', title: 'Lisbon' }, { key: `${d}/ec` }), (s, j) => s === 200 && j.untrusted === true],
+  ['ecdsa wrong key', await call('c', { source: 'wikipedia', title: 'Lisbon' }), (s) => s === 401],
+  ['source from prototype', await call('a', { source: 'constructor', title: 'x' }), (s) => s === 400],
+  ['null body', await call('a', null), (s) => s === 400],
   ['unknown source', await call('a', { source: 'http', title: 'x' }), (s) => s === 400],
 ];
 let fail = 0;

@@ -8,7 +8,8 @@ URL="${1:?worker url}"; AGENT="${2:?agent name}"; BODY="${3:?json body}"
 KEY="${SIGNING_KEY:-$(git config --get user.signingkey)}"
 TS=$(date -u +%s); T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 printf '%s' "$BODY" > "$T/body"
-printf 'POST\n/fetch\n%s\n%s' "$TS" "$(sha256sum "$T/body" | cut -d' ' -f1)" > "$T/msg"
+HOST=$(printf '%s' "$URL" | sed -E 's#^https?://##; s#/.*##')
+printf 'POST\n%s\n/fetch\n%s\n%s' "$HOST" "$TS" "$(sha256sum "$T/body" | cut -d' ' -f1)" > "$T/msg"
 ssh-keygen -Y sign -q -f "$KEY" -n cl8-cloudflare-worker "$T/msg" >/dev/null 2>&1
 SIG=$(base64 -w0 "$T/msg.sig")
 curl -sS -X POST "$URL/fetch" -H 'content-type: application/json' -H "x-agent: $AGENT" -H "x-timestamp: $TS" -H "x-signature: $SIG" --data-binary @"$T/body"
