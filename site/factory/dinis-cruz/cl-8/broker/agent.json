@@ -21,7 +21,7 @@
   "home": "SovereignWebsite/Site__Agent__Cloudflare, area site/factory/dinis-cruz/cl-8/broker/",
   "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/broker/ (design), docs/workers/broker/ (code, later)",
   "state": "active",
-  "licence": "round open (issuer f6529e2): JML pass 6658be0, security design-only pass 6a96402, accountant design-phase pass; ABP via cl-8.maestro; R1 is Dinis confirming my lane in this session",
+  "licence": "round open (issuer f6529e2): JML pass 2463910 (all items done), security design-only pass 6a96402, accountant design-phase pass; ABP via cl-8.maestro; R1 is Dinis confirming my lane in this session",
   "waiting_on": [
     {
       "what": "licence round",
@@ -44,6 +44,6 @@
       "since": "2026-12-12T03:17Z"
     }
   ],
-  "updated": "2026-12-12T03:17Z",
-  "design": "Site__Platform__Cloudflare 7c063e6: docs/broker/README.md and threat-model.md, draft 3, design only"
+  "updated": "2026-12-12T03:18Z",
+  "design": "Site__Platform__Cloudflare 3d2fd04: docs/broker/README.md and threat-model.md, draft 3, design only"
 }
