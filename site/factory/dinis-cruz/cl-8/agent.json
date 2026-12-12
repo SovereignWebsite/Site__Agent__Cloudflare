@@ -47,7 +47,7 @@
       "gen": 1,
       "session": "session_015gaHdaM2aXxeED3U3wJvJs",
       "start": "starts/2026-12-12__geo-gen1.md",
-      "state": "set up (keys d57e1bb, bd42508 verified by conductor); design e7edcfb in Site__Platform__Cloudflare docs/workers/geo/; reviews and licence asked"
+      "state": "design passed by security with 6 conditions (f5a223e, folded in 8b99991) and accountant with gates (cost 0 on Workers Free); licence round open (cfdae06), R1 needs Dinis in geo's session"
     },
     "cl-8.cloudflare.broker": {
       "gen": 1,
