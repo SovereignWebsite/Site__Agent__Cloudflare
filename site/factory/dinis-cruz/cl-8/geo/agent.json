@@ -33,7 +33,7 @@
   "updated": "2026-12-12T03:15Z",
   "licence": "round open (cfdae06): JML pass (a3e471c); security and accountant licence reviews asked; ABP via cl-8.maestro; R1 is Dinis confirming my lane in this session",
   "reviews": {
-    "security": "pass with 6 conditions, Site__Agent__Security f5a223e; folded in 8b99991",
+    "security": "pass with 6 conditions (f5a223e), folded in 8b99991; revised design passes (re-check 03:16Z)",
     "accountant": "pass with gates, 0 USD on Workers Free, Site__Agent__Accountant licence/cl-8.cloudflare.geo/accountant.json"
   }
 }
