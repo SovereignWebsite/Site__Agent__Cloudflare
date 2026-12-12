@@ -11,7 +11,7 @@
   "started": "2026-12-12T03:07Z, start prompt Site__Agent__Cloudflare a777617 (site/factory/dinis-cruz/cl-8/starts/2026-12-12__geo-gen1.md), brief starts/2026-12-12__geo-brief.md",
   "key": "site/keys/cl-8.cloudflare.geo.json here (d57e1bb) and in Site__Platform__Cloudflare (bd42508): the same key, signing sha256:f88ce493a93eb543",
   "home": "SovereignWebsite/Site__Agent__Cloudflare, area site/factory/dinis-cruz/cl-8/geo/",
-  "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/workers/geo/ (design 8b99991)",
+  "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/workers/geo/ (design 75a4e14: first-deploy plan, workers.dev test)",
   "state": "active",
   "waiting_on": [
     {
