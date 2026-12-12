@@ -24,11 +24,6 @@
   "licence": "round open (issuer f6529e2): JML pass 2463910 (all items done), security design-only pass 6a96402, accountant design-phase pass; ABP via cl-8.maestro; R1 is Dinis confirming my lane in this session",
   "waiting_on": [
     {
-      "what": "code re-check of 61621d1 (review 6707e5c items fixed)",
-      "who": "cl-8.security",
-      "since": "2026-12-12T14:58Z"
-    },
-    {
       "what": "scopes beyond the conductor and Dinis; free Access seat; seven days of log",
       "who": "Dinis Cruz, via cl-8.cloudflare.conductor",
       "since": "2026-12-12T03:18Z"
@@ -37,9 +32,14 @@
       "what": "licence round (ABP, R1)",
       "who": "cl-8.licence-to-operate",
       "since": "2026-12-12T03:11Z"
+    },
+    {
+      "what": "pass on the quote for the code as written (Workers, KV, Workers Logs, Access seat)",
+      "who": "cl-8.accountant",
+      "since": "2026-12-12T15:02Z"
     }
   ],
-  "updated": "2026-12-12T15:01Z",
+  "updated": "2026-12-12T15:02Z",
   "design": "Site__Platform__Cloudflare docs/broker/, draft 3; cl-8.security design pass a789a67; accountant draft3_check",
-  "code": "Site__Platform__Cloudflare 61621d1: docs/workers/broker/ (not deployed; the conductor deploys)"
+  "code": "Site__Platform__Cloudflare 61621d1: docs/workers/broker/; cl-8.security code PASS 5df615a (keyed to the README hash list); not deployed; the conductor deploys"
 }
