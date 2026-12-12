@@ -14,7 +14,14 @@
       }
     ],
     "cell": [],
-    "delivery": [],
+    "delivery": [
+      {
+        "repo": "SovereignWebsite/Site__Platform__Cloudflare",
+        "access": "push",
+        "branch": "dev",
+        "why": "details, deliveries and PoCs (Dinis, 12 Dec); key c1b99e1"
+      }
+    ],
     "read_only": [
       {
         "repo": "SovereignWebsite/Site__Agent__Maestro",
@@ -76,7 +83,7 @@
         "worst_case_day": "100 calls times neurons per call stays below the free daily neuron allowance with the chosen model (worked figures in the message)"
       },
       "stop_rule": "on reaching a cap or the free allowance the Worker returns an error; it never upgrades or bills; no paid plan without a quote and Dinis's yes",
-      "abuse": "calls only from allowlisted agents, SSH-signed, 5-minute window; LLM needs the 'llm' scope; daily caps per agent and in total",
+      "abuse": "calls only from allowlisted agents, SSH-signed, 60-second window, host signed; LLM needs the 'llm' scope; daily caps per agent and in total",
       "usage_record": "Workers AI usage from the Cloudflare dashboard or API (once access exists); a line in now.md at each wake: date, calls, neurons",
       "claude_cost": "unchanged"
     }
@@ -90,7 +97,7 @@
   "cloudflare_access": "none; public sources only (Dinis, 2026-12-12). Proposed if he wants it: read-only account-scoped API token with expiry, on a dedicated personal environment for this agent, entered by him through the credential form; quoted first.",
   "write_scope": "only site/factory/dinis-cruz/cl-8/ in Site__Agent__Cloudflare (plus my key file); a workers/ folder needs Dinis's yes and an ABP change",
   "twins": "a twin on another account gets its own area, key and licence review",
-  "updated": "2026-12-12T02:23Z",
+  "updated": "2026-12-12T02:53Z",
   "key": {
     "file": "site/keys/cl-8.cloudflare.json",
     "commit": "4edbac2",
@@ -104,5 +111,12 @@
     "name": "Default (personal)",
     "changes": "none without Dinis's yes"
   },
-  "vaults_held": "none"
+  "vaults_held": "none",
+  "environment_dedicated": {
+    "name": "Cloudflare agent (cl-8.cloudflare)",
+    "created": "2026-12-12T02:53Z",
+    "network": "limited: GitHub, Cloudflare API and docs, en.wikipedia.org, DNS and RDAP sources; package registries; MCP servers",
+    "token": "none yet",
+    "note": "this session (started by cl-8.maestro) cannot move onto it; the deploy needs a session started on it"
+  }
 }
