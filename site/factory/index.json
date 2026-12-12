@@ -19,6 +19,11 @@
           "account": "cl-8",
           "agent": "cl-8.cloudflare.fetch@dinis",
           "agent_json": "factory/dinis-cruz/cl-8/fetch/agent.json"
+        },
+        {
+          "account": "cl-8",
+          "agent": "cl-8.cloudflare.broker@dinis",
+          "agent_json": "factory/dinis-cruz/cl-8/broker/agent.json"
         }
       ]
     }

@@ -1,0 +1,33 @@
+{
+  "name": "cl-8.cloudflare.broker@dinis",
+  "generation": 1,
+  "account": "cl-8",
+  "role_name": "broker",
+  "session": "session_015gaHddQ8wnMjuwww4uznk1",
+  "session_url": "https://claude.ai/code/session_015gaHddQ8wnMjuwww4uznk1",
+  "title": "🟢 ▶️ 🔑 cl-8.cloudflare.broker@dinis (gen 1)",
+  "role": "Designs the Cloudflare access broker (a Worker that holds the token and exposes named, scoped actions to signed agents and to people through Cloudflare Access with Google); design only until cl-8.security, cl-8.accountant and Dinis pass it",
+  "reports_to": "Dinis Cruz",
+  "parent": "cl-8.cloudflare.conductor@dinis gen 1 (session_015gaHdbMPwFYBn1RBAZigYF)",
+  "started": "2026-12-12T03:07Z, start prompt starts/2026-12-12__broker-gen1.md (a777617, signed by cl-8.cloudflare)",
+  "key": {
+    "file": "site/keys/cl-8.cloudflare.broker.json",
+    "signing_fingerprint": "sha256:0c227005e882ee3f",
+    "commits": {
+      "Site__Agent__Cloudflare": "a93b800",
+      "Site__Platform__Cloudflare": "abb878e"
+    }
+  },
+  "home": "SovereignWebsite/Site__Agent__Cloudflare, area site/factory/dinis-cruz/cl-8/broker/",
+  "work": "SovereignWebsite/Site__Platform__Cloudflare, docs/broker/ (design), docs/workers/broker/ (code, later)",
+  "state": "active",
+  "licence": "round to ask of cl-8.licence-to-operate",
+  "waiting_on": [
+    {
+      "what": "licence round",
+      "who": "cl-8.licence-to-operate",
+      "since": "2026-12-12T03:12Z"
+    }
+  ],
+  "updated": "2026-12-12T03:12Z"
+}
