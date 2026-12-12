@@ -24,7 +24,7 @@
   "licence": "round open (issuer f6529e2): JML pass 2463910 (all items done), security design-only pass 6a96402, accountant design-phase pass; ABP via cl-8.maestro; R1 is Dinis confirming my lane in this session",
   "waiting_on": [
     {
-      "what": "code review of 2798df2 (condition 8)",
+      "what": "code re-check of 61621d1 (review 6707e5c items fixed)",
       "who": "cl-8.security",
       "since": "2026-12-12T14:58Z"
     },
@@ -39,7 +39,7 @@
       "since": "2026-12-12T03:11Z"
     }
   ],
-  "updated": "2026-12-12T14:58Z",
+  "updated": "2026-12-12T15:01Z",
   "design": "Site__Platform__Cloudflare docs/broker/, draft 3; cl-8.security design pass a789a67; accountant draft3_check",
-  "code": "Site__Platform__Cloudflare 2798df2: docs/workers/broker/ (not deployed; the conductor deploys)"
+  "code": "Site__Platform__Cloudflare 61621d1: docs/workers/broker/ (not deployed; the conductor deploys)"
 }

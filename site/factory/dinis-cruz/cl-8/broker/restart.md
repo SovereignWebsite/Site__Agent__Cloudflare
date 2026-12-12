@@ -6,4 +6,4 @@
 
 **To pick up.** Clone /home/user/site__platform__cloudflare (dev) and run tools/setup-signing.sh there and here with my id and session link (the key is per session: a successor makes its own). Read-only references in /home/user/ro (Site__Agent__AWS account-b/broker/ design and threat model; Site__Platform__AWS README and bootstrap). Signer check locally: fetch the Factory's team/keys.json with curl and pass SIGNERS_KEYS_FILE.
 
-**Open.** Code written (Site__Platform__Cloudflare 2798df2, docs/workers/broker/; `node test.mjs`, 52 checks) and with cl-8.security for code review. The conductor deploys, never me (Dinis, 14:53Z). Still with Dinis: scopes beyond the conductor and him, the free Access seat, seven days of log. Flood mitigation later (design section 13). Licence round: ABP and R1 open.
+**Open.** Code written (Site__Platform__Cloudflare 61621d1, docs/workers/broker/; `node test.mjs`, 62 checks) and with cl-8.security for code review. The conductor deploys, never me (Dinis, 14:53Z). Still with Dinis: scopes beyond the conductor and him, the free Access seat, seven days of log. Flood mitigation later (design section 13). Licence round: ABP and R1 open.
