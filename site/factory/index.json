@@ -9,6 +9,11 @@
           "account": "cl-8",
           "agent": "cl-8.cloudflare@dinis",
           "agent_json": "factory/dinis-cruz/cl-8/agent.json"
+        },
+        {
+          "account": "cl-8",
+          "agent": "cl-8.cloudflare.geo@dinis",
+          "agent_json": "factory/dinis-cruz/cl-8/geo/agent.json"
         }
       ]
     }
