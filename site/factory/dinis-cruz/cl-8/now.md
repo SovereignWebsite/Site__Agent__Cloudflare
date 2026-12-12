@@ -51,6 +51,7 @@ Session https://claude.ai/code/session_015gaHdbMPwFYBn1RBAZigYF. Parent cl-8.mae
 ## 2026-12-12 14:53Z: Dinis on broker and geo
 - Dinis, this session, verbatim: "yes, move the broker to code;  you deploy the code from here" / "yes accept the flood risk, but I would like us to figure (later once this is working) see how we can mitigate the risk" / "let's start first with that worker that returns the annonymised data that we want to collect"
 - So: broker to code; the core is deployed by the conductor (this role) only; flood risk accepted, mitigation later; geo first. Relayed verbatim to broker and geo.
+- 14:54Z: geo first-deploy plan received: country_code and country live, city "" until Dinis states a use; test on workers.dev only (security asked), then hostname option B; token: Account Workers Scripts Edit + Account Settings Read only. Put to Dinis for a yes.
 
 ## Cost line
 - 15:00Z 11 Dec (get_session, this session, read 15:00:35Z by date -u): context_usage.used_tokens 178,269; cost_usd 2.946; paid tools none; pushes today 5; no wakes scheduled; secrets incidents none.
