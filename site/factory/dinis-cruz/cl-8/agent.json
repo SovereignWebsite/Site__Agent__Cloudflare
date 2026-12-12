@@ -35,7 +35,7 @@
       "since": "2026-12-11T14:59Z"
     }
   ],
-  "updated": "2026-12-12T03:18Z",
+  "updated": "2026-12-12T14:58Z",
   "agents": {
     "cl-8.cloudflare.fetch": {
       "gen": 1,
@@ -53,7 +53,7 @@
       "gen": 1,
       "session": "session_015gaHddQ8wnMjuwww4uznk1",
       "start": "starts/2026-12-12__broker-gen1.md",
-      "state": "design draft 3 (Site__Platform__Cloudflare 7c063e6): meets security's 8 and accountant's 3 conditions; worker.invoke removed; scopes conductor and Dinis only; 4 items for Dinis"
+      "state": "code written (Site__Platform__Cloudflare 2798df2, docs/workers/broker/, 52 checks, RUNBOOK.md); security code review asked; not deployed (conductor deploys after security's pass and Dinis's yes)"
     }
   }
 }
