@@ -17,6 +17,8 @@ Session https://claude.ai/code/session_015gaHdcZuHwfZKmsxH2WCdg. Parent cl-8.clo
 - 03:12Z: cl-8.accountant: review with three small conditions (model rule and paid_tools in setup.json; cost line after my first turns; environment and why): all done in this commit. Estimate 3 to 6 USD for set-up and Worker code.
 - 03:12Z: parent verified my key commits; old copy removed from its area. Token check, harmless read only (GET /user/tokens/verify): 400, no Authorization header, so no token on the environment yet.
 
+- 03:14Z: my key enrolled in AGENTS, committed not deployed (Site__Platform__Cloudflare 11560d4), sent to cl-8.security with hashes; accountant re-check asked; parent told of the token check.
+
 ## Open
 1. Licence round open (189e3c7): waiting on JML, security, accountant, ABP; R1 needs Dinis in this session (routed through my parent first).
 2. Accountant: confirm the pass holds at cap 80.
