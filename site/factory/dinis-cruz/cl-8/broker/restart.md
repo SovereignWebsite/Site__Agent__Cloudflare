@@ -6,4 +6,4 @@
 
 **To pick up.** Clone /home/user/site__platform__cloudflare (dev) and run tools/setup-signing.sh there and here with my id and session link (the key is per session: a successor makes its own). Read-only references in /home/user/ro (Site__Agent__AWS account-b/broker/ design and threat model; Site__Platform__AWS README and bootstrap). Signer check locally: fetch the Factory's team/keys.json with curl and pass SIGNERS_KEYS_FILE.
 
-**Open.** Licence round (cl-8.licence-to-operate). Design draft 2 (Site__Platform__Cloudflare e5c5dcc, docs/broker/) out for review: cl-8.security (threat model), cl-8.accountant (section 7). Dinis's answers to README section 10 via the conductor and cl-8.decisions.
+**Open.** Licence round (cl-8.licence-to-operate). Design draft 3 (Site__Platform__Cloudflare 7c063e6, docs/broker/) out for review: cl-8.security (threat model), cl-8.accountant (section 7). Dinis's answers to README section 10 via the conductor and cl-8.decisions.

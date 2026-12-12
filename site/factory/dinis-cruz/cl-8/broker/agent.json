@@ -29,21 +29,21 @@
       "since": "2026-12-12T03:11Z"
     },
     {
-      "what": "review of design draft 2 (e5c5dcc) against its seven conditions",
+      "what": "review of design draft 3 (7c063e6)",
       "who": "cl-8.security",
       "since": "2026-12-12T03:14Z"
     },
     {
-      "what": "quote and review of design draft 1 (section 7)",
+      "what": "review of draft 3 against the draft 1 quote conditions",
       "who": "cl-8.accountant",
       "since": "2026-12-12T03:14Z"
     },
     {
-      "what": "Dinis's answers to README section 10, through the conductor and cl-8.decisions",
-      "who": "cl-8.cloudflare.conductor",
-      "since": "2026-12-12T03:14Z"
+      "what": "Dinis: scopes and people door (q2); accept flood risk on public doors or wait for a zone; confirm the free Access seat",
+      "who": "Dinis Cruz, via cl-8.cloudflare.conductor",
+      "since": "2026-12-12T03:17Z"
     }
   ],
-  "updated": "2026-12-12T03:16Z",
-  "design": "Site__Platform__Cloudflare e5c5dcc: docs/broker/README.md and threat-model.md, draft 2, design only"
+  "updated": "2026-12-12T03:17Z",
+  "design": "Site__Platform__Cloudflare 7c063e6: docs/broker/README.md and threat-model.md, draft 3, design only"
 }
