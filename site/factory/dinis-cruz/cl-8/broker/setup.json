@@ -3,6 +3,12 @@
   "generation": 1,
   "session": "session_015gaHddQ8wnMjuwww4uznk1",
   "parent": "cl-8.cloudflare.conductor@dinis gen 1 (session_015gaHdbMPwFYBn1RBAZigYF)",
+  "key": {
+    "file": "site/keys/cl-8.cloudflare.broker.json",
+    "commit": "a93b800",
+    "commit_platform": "abb878e",
+    "signing_fingerprint": "sha256:0c227005e882ee3f"
+  },
   "repositories": {
     "agent": [
       {
@@ -18,7 +24,10 @@
         "repo": "SovereignWebsite/Site__Platform__Cloudflare",
         "access": "push",
         "branch": "dev",
-        "paths": ["docs/broker/", "docs/workers/broker/"],
+        "paths": [
+          "docs/broker/",
+          "docs/workers/broker/"
+        ],
         "why": "the design, and Worker code later (never under site/, which is published and static only); key abb878e"
       }
     ],
@@ -84,5 +93,6 @@
     "changes": "none without Dinis's yes"
   },
   "vaults_held": "none",
-  "updated": "2026-12-12T03:11Z"
+  "updated": "2026-12-12T03:11Z",
+  "commit_trailers": "Agent: and Claude-Session: only (no co-author line: it names a model; conductor, 03:11Z)"
 }
