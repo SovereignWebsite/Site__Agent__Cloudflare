@@ -31,7 +31,7 @@
     }
   ],
   "updated": "2026-12-15T14:42Z",
-  "licence": "round open (cfdae06): JML pass (a3e471c); R1 confirmed by Dinis here 2026-12-15T14:42Z; security and accountant licence reviews and ABP via cl-8.maestro pending",
+  "licence": "round open (cfdae06): JML, security, accountant pass; R1 on record (cd83afc, and again here 2026-12-15); waits only on ABP via cl-8.maestro",
   "reviews": {
     "security": "pass with 6 conditions (f5a223e), folded in 8b99991; revised design passes (re-check 03:16Z)",
     "accountant": "pass with gates, 0 USD on Workers Free, Site__Agent__Accountant licence/cl-8.cloudflare.geo/accountant.json"
